@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just asking 😌</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .gradient-background {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 208, 229, 1) 0%,
+        rgba(255, 232, 242, 1) 36%,
+        rgba(255, 255, 255, 1) 100%
+      );
+    }
+
+    .bounce2 {
+      animation: bounce2 2s ease infinite;
+    }
+
+    @keyframes bounce2 {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-20px);
+      }
+      60% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* 🔥 FIXED GIF OPACITY + VISUAL CLARITY */
+    #imageDisplay {
+      opacity: 1 !important;
+      background-color: white;
+      padding: 8px;
+      border-radius: 14px;
+      object-fit: contain;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+
+<body class="gradient-background">
+  <div class="flex items-center justify-center h-screen">
+    <div class="flex flex-col items-center p-4 text-center">
+
+      <!-- GIF / STICKER -->
+      <img
+        id="imageDisplay"
+        src="./stickers/waiting.gif"
+        alt="sticker"
+        class="h-[300px]"
+      />
+
+      <!-- QUESTION -->
+      <h2
+        id="valentineQuestion"
+        class="text-4xl font-bold italic text-[#bd1e59] my-4"
+      >
+        So… Wasilet 😌<br />
+        wanna be my Valentine?
+      </h2>
+
+      <p class="text-gray-500 text-sm">
+        just asking… respectfully 👀
+      </p>
+
+      <!-- BUTTONS -->
+      <div
+        class="flex gap-4 pt-[20px] items-center"
+        id="responseButtons"
+      >
+        <button
+          id="yesButton"
+          class="bounce2 inline-flex items-center justify-center rounded-md text-[20px] font-medium hover:bg-green-400 min-h-12 min-w-[75px] px-4 py-2 bg-green-500 text-white transition"
+        >
+          Yes 😌
+        </button>
+
+        <button
+          id="noButton"
+          class="inline-flex items-center justify-center rounded-md text-[20px] font-medium hover:bg-red-700 h-12 min-w-[75px] px-4 py-2 bg-red-500 text-white transition"
+        >
+          No
+        </button>
+      </div>
+
+      <p class="mt-4 text-xs text-gray-400">
+        no pressure. just me being brave for a second 🙂
+      </p>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script type="module">
+    import confetti from "https://cdn.skypack.dev/canvas-confetti";
+
+    const yesButton = document.getElementById("yesButton");
+    const noButton = document.getElementById("noButton");
+    const imageDisplay = document.getElementById("imageDisplay");
+    const valentineQuestion = document.getElementById("valentineQuestion");
+    const responseButtons = document.getElementById("responseButtons");
+
+    let noClickCount = 0;
+    let buttonHeight = 48;
+    let buttonWidth = 80;
+    let fontSize = 20;
+
+    // 🎞️ ALL 6 GIF STATES
+    const gifStates = [
+      "./stickers/waiting.gif",     // default
+      "./stickers/shy.gif",         // first no
+      "./stickers/tease.gif",       // playful
+      "./stickers/denial.gif",      // denial
+      "./stickers/denial.gif",      // dramatic denial
+      "./stickers/happy.gif"        // almost yes
+    ];
+
+    const noTexts = [
+      "No",
+      "Are you sure?",
+      "Hmm 👀",
+      "You’re tempting me",
+      "Okay wow 😭",
+      "This is getting suspicious 😌"
+    ];
+
+    noButton.addEventListener("click", () => {
+      if (noClickCount < gifStates.length - 1) {
+        noClickCount++;
+
+        imageDisplay.src = gifStates[noClickCount];
+
+        buttonHeight += 35;
+        buttonWidth += 35;
+        fontSize += 10;
+
+        yesButton.style.height = `${buttonHeight}px`;
+        yesButton.style.width = `${buttonWidth}px`;
+        yesButton.style.fontSize = `${fontSize}px`;
+
+        noButton.textContent = noTexts[noClickCount];
+      }
+    });
+
+    yesButton.addEventListener("click", () => {
+      imageDisplay.src = "./stickers/celebration.gif";
+      valentineQuestion.innerHTML =
+        "Okayyy 😌<br>Valentine’s just got interesting";
+      responseButtons.style.display = "none";
+      confetti();
+    });
+  </script>
+</body>
+</html>
